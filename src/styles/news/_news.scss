@@ -11,7 +11,8 @@
   &__title {
     margin-bottom: 100px;
 
-    h1, h2 {
+    h1,
+    h2 {
       margin: 0 0 30px;
       font-family: "SF Pro";
       font-size: 92px;
@@ -31,7 +32,8 @@
     @media (max-width: 780px) {
       margin-bottom: 50px;
 
-      h1, h2 {
+      h1,
+      h2 {
         margin-bottom: 20px;
         font-size: 48px;
       }
@@ -309,8 +311,8 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .news-item__dot .dot::before {
-    animation: none;
-  }
-}
+// @media (prefers-reduced-motion: reduce) {
+//   .news-item__dot .dot::before {
+//     animation: none;
+//   }
+// }

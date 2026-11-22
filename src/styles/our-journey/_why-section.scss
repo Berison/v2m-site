@@ -219,7 +219,6 @@
   }
 }
 
-
 .journey-page {
   #journey-title {
     margin-bottom: 32px;
@@ -253,11 +252,17 @@
     text-align: left;
   }
 
-  .why-section .dot::before { animation: none; }
+  // .why-section .dot::before { animation: none; }
 
   @media (max-width: 780px) {
-    .why-section__year h2 { width: auto; font-size: 32px; }
+    .why-section__year h2 {
+      width: auto;
+      font-size: 32px;
+    }
     .why-section__item-title,
-    .why-section__amount-text { font-size: 16px; line-height: 1.5; }
+    .why-section__amount-text {
+      font-size: 16px;
+      line-height: 1.5;
+    }
   }
 }
