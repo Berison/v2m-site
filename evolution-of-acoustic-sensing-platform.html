@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/assets/favicon-32x32-KC00EOyY.png"
+    />
+    <title>Evolution of the Acoustic Sensing Platform | V2M</title>
+    <meta
+      name="description"
+      content="See how V2M improved vehicle sound diagnostics with higher sampling rates, vibration isolation, dual-sensitivity microphones and motion data."
+    />
+    <meta name="author" content="Igor Kordunsky" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://v2minc.com/evolution-of-the-acoustic-sensing-platform.html" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="V2M" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Evolution of the Acoustic Sensing Platform" />
+    <meta
+      property="og:description"
+      content="See how V2M improved vehicle sound diagnostics with higher sampling rates, vibration isolation, dual-sensitivity microphones and motion data."
+    />
+    <meta property="og:url" content="https://v2minc.com/evolution-of-the-acoustic-sensing-platform.html" />
+    <meta property="og:image" content="https://v2minc.com/assets/og-image.png" />
+    <meta property="article:section" content="Product" />
+    <meta property="article:published_time" content="2026-12-08" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Evolution of the Acoustic Sensing Platform" />
+    <meta
+      name="twitter:description"
+      content="See how V2M improved vehicle sound diagnostics with higher sampling rates, vibration isolation, dual-sensitivity microphones and motion data."
+    />
+    <meta name="twitter:image" content="https://v2minc.com/assets/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://v2minc.com/evolution-of-the-acoustic-sensing-platform.html#article",
+        "url": "https://v2minc.com/evolution-of-the-acoustic-sensing-platform.html",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://v2minc.com/evolution-of-the-acoustic-sensing-platform.html"
+        },
+        "headline": "Evolution of the Acoustic Sensing Platform",
+        "description": "See how V2M improved vehicle sound diagnostics with higher sampling rates, vibration isolation, dual-sensitivity microphones and motion data.",
+        "inLanguage": "en",
+        "articleSection": "Product",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://v2minc.com/#organization",
+          "name": "V2M",
+          "url": "https://v2minc.com/"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Igor Kordunsky"
+        },
+        "datePublished": "2026-12-08",
+        "image": "https://v2minc.com/assets/og-image.png"
+      }
+    </script>
+  </head>
+  <body data-scroll-container id="body">
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    {{> header}}
+    <main class="product-article-section" id="main-content">
+      <div class="container">
+        <article
+          id="article"
+          class="product-article"
+          aria-labelledby="article-title"
+        >
+          <a class="product-article__back" href="/product.html">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M20 12H4M11 5L4 12L11 19"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Back to Product
+          </a>
+          <div class="product-article__header">
+            <div class="product-article__meta">
+              <a href="/product.html">Product</a>
+              Add the actual publication date:
+              <time datetime="2026-10-13">Dec 8, 2026</time>
+              <span>11 min read</span>
+            </div>
+            <h1 id="article-title">
+              Evolution of the Acoustic Sensing Platform
+            </h1>
+            <p class="product-article__authors">by Igor Kordunsky</p>
+          </div>
+          <div class="product-article__content">
+            <p>
+              In this article we describe how we work both on the hardware and
+              software sides to improve the signal quality. The text continues
+              what we started with our
+              <a href="/evolution-of-v2m-one.html">hardware</a> and software
+              <a href="/evolution-of-v2m-one-software.html">hardware</a>
+              focused articles. If you find this material interesting, then
+              <button
+                type="button"
+                class="subscribe-popup product-article__subscribe"
+                aria-haspopup="dialog"
+                aria-controls="subscribePopup"
+              >
+                subscribe
+              </button>
+              to our monthly overview or contact us directly for
+              <button
+                type="button"
+                class="form-popup product-article__subscribe""
+                aria-haspopup="dialog"
+                aria-controls="formPopup"
+              >
+                collaboration</button
+              >.
+            </p>
+
+            <h3 id="first-device">1. Audio Sampling: Improving Signal Quality</h3>
+
+            <p>
+              Early prototypes used an unusual 20.05 kHz sampling rate. After moving to the MangoPi platform we found that this rate produced aliasing in the PDM microphone interface, folding high-frequency energy into the band of interest and creating unwanted spectral artifacts.
+            </p>
+
+            <p>
+             We evaluated the two standard rates of 44.1 kHz and 48 kHz and settled on 44.1 kHz. It eliminated the observed aliasing while remaining easy to convert to the legacy rate used by earlier recordings. Spectrograms of a synthetic linear chirp (0–24 kHz) recorded at the old and new rates made the improvement clear: the aliasing spurs that were visible below the Nyquist frequency disappeared once the higher rate was adopted.
+            </p>
+
+            <figure class="article-figure">
+              <img
+                src="/src/assets/v2m-product-6.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Figure 1: Spectrograms of a synthetic chirp recorded at different sampling rates. Red annotations highlight aliasing artifacts in the lower-rate recordings. All spectrograms share the same 0–30 kHz frequency scale.
+              </figcaption>
+            </figure>
+
+            <p>
+              The change more than doubled the theoretical upper frequency limit, from roughly 10 kHz to 22 kHz. Whether useful diagnostic information exists above the old limit is still an open question, but the higher rate removes an artificial ceiling and gives future algorithms a cleaner, wider-band signal to work with. It also removed an unusual non-standard constraint, simplifying future platform migrations.
+            </p>
+
+            <h3>2. Vibration Isolation: Keeping the Microphones Quiet</h3>
+
+            <p>
+             Vehicle-mounted microphones face a second, more persistent problem: structure-borne vibration. When the device is installed to the underbody, road and driveline vibration travels through the enclosure into the microphones. MEMS microphones are sensitive to acceleration typically 54–68 dB SPL equivalent per g. In addition, the air inside the sound guides moves with the enclosure, and any relative motion between the board and the enclosure walls changes cavity volume. The result is a spurious signal that carries the vibration spectrum of the mounting surface and adds to the airborne sound we actually want to hear. 
+            </p>
+
+            <p>
+              To reduce this coupling, we suspend the printed circuit board (carrying the microphones, IMU, and processor) on four soft PVC dampers in the current design. The natural frequencies of the suspended assembly lie near 150 Hz. Below that frequency the board follows the enclosure, so the IMU still sees the low-frequency vehicle motion needed for maneuver labeling. Above roughly 150–200 Hz the isolators attenuate vibration before it reaches the microphones, cleaning the higher frequency acoustic band.
+            </p>
+
+            <figure class="article-figure">
+              <img
+                src="/src/assets/v2m-product-7.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Figure 2: printed circuit boards (green) suspended in the enclosure (transparent gray) on vibration isolation dampers (blue); sound guides (gray with blue flanges) are rigidly mounted on the enclosure.
+              </figcaption>
+            </figure>
+
+            <p>A second detail is equally important: the sound guides are fixed to the enclosure walls and stop short of the board, leaving an open-air gap of about a millimeter. There is no mechanical path from the guides to the microphones, so the isolation provided by the dampers is not short-circuited by a rigid acoustic duct. Soft wires to the power connector and a button that touches the board only when pressed complete the design.</p>
+
+              <figure class="article-figure">
+              <img
+                src="/src/assets/v2m-product-8.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Figure 3: Sound guides (gray) are mounted on enclosure (not shown) as well as the vibration isolation dampers (blue). The printed circuit board (green) with microphones and IMU is suspended on dampers (blue)
+              </figcaption>
+            </figure>
+
+            <p>The isolators also absorb high-acceleration shocks that would otherwise stress the board and components. Residual vibration that remains below the isolation corner can, if desired, be subtracted electronically using the on-board IMU once the vibration-to-microphone transfer function has been measured with the inlets blocked. The net result is cleaner acoustic recordings without sacrificing the low-frequency inertial information the diagnostic algorithms need.</p>
+
+            <h3>3. Microphone Selection: Dynamic Range Under the Vehicle</h3>
+            
+            <p>Early units used the Vesper VM3000, a piezoelectric MEMS microphone with a rising high-frequency response. When that part was discontinued we evaluated replacements for electrical compatibility, frequency response, and consistency with the historical data set. Mechanical constraints on the new platform eliminated two candidates, including the one with the flattest response. The remaining options show some high-frequency emphasis, similar to the original microphone.</p>
+
+            <p>That emphasis is not automatically a drawback. Extra sensitivity at higher frequencies can make weak fault signatures easier to detect. It does, however, increase the risk of overload. Under the vehicle the microphones see a wide range of levels: quiet cruising, high-speed tire noise, exhaust pulses, and sudden pressure spikes from spray or debris. A sensitive channel can clip while the vehicle is under load— exactly when many driveline and bearing signatures appear. </p>
+
+              <figure class="article-figure">
+              <img
+                src="/src/assets/v2m-product-9.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Figure 4: Comparison of microphone frequency responses reconstructed approximately from manufacturer datasheets. The curves represent component specifications rather than measurements of assembled devices.
+              </figcaption>
+            </figure>
+
+            <p>Because each sound path already has two microphones, we adopted a dual-sensitivity approach. One microphone is relatively sensitive (approximately –26 dB); the other has lower sensitivity and a higher acoustic overload point (approximately –36 dBFS and 130 dB SPL). During normal conditions the sensitive channel is used. When it approaches overload the system switches to, or prefers, the higher-overload channel so that the fault features remain usable. The two channels can also be combined on a per-band basis once their gain and phase differences have been calibrated. This arrangement preserves the ability to hear quiet signatures while still capturing the high-level events that occur under load.</p>
+
+            <h3>4. Motion Awareness: Adding Context to the Sound</h3>
+
+            <p>Knowing what a sound is, is only part of the problem; knowing when and under what load it occurs is equally useful. Many chassis and driveline faults change their radiated sound with load. A hub-bearing defect often grows louder when that wheel is on the outside of a turn. A final-drive gear mesh changes between drive and overrun. A harsh shift produces a brief longitudinal shock that the driver feels more than hears.</p>
+
+            <p>An IMU on the same time base as the microphones supplies the missing context. Lateral specific force and yaw rate label left and right turns, so the system can compare the acoustic signature between the two directions and attribute a load-dependent hum to one side of the vehicle. Longitudinal jerk, obtained by differentiating the longitudinal acceleration, marks gear-shift shocks and other driveline transients; the audio around each event can then be examined separately and those intervals can be excluded from steady-state comparisons. A simple road-load model applied to longitudinal specific force distinguishes drive, float, and overrun, letting the system see how a signature changes with torque.</p>
+
+            <figure class="article-figure">
+              <img
+                src="/src/assets/v2m-product-10.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Figure 5: Vehicle seen from below with two attached units, each with the left- and right-facing sound guide inlets (L, R) and the axes (X, Y, Z) of the vehicle frame, into which the IMU signals are transformed
+              </figcaption>
+            </figure>
+
+            <p>Because the diagnostic maneuvers themselves are low-frequency events (a few hertz for cornering and torque state, up to roughly 20–30 Hz for shift shocks), the 150 Hz isolation corner does not interfere with them. The IMU still sees the vehicle motion clearly while the microphones are protected from higher-frequency vibration. Two units, one forward and one aft, further improve spatial coverage; a common time base maintained through the smartphone application keeps their records aligned.</p>
+
+            <h3>Looking Forward</h3>
+
+            <p>The hardware changes described above—standard high-rate sampling, vibration-isolated electronics, dual-sensitivity microphones, and an on-board IMU—are now in place. They give the acoustic algorithms cleaner signals, a wider usable dynamic range, and explicit knowledge of the vehicle’s maneuvers. Some of the resulting diagnostic methods are already running; others remain under validation. Each revision has reduced a specific source of uncertainty in the measurement chain and made the next improvement easier to identify and test.</p>
+          </div>
+        </article>
+      </div>
+    </main>
+    {{> footer}}
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

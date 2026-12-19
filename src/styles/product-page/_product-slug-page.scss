@@ -242,7 +242,7 @@
         max-width: 100%;
         height: auto;
         max-height: none;
-        aspect-ratio: 1.74;
+        // aspect-ratio: 1.74;
         object-fit: cover;
         object-position: center;
         margin: 0;
@@ -675,14 +675,14 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 
-  &:hover {
-    text-decoration-thickness: 2px;
-  }
+  // &:hover {
+  //   text-decoration-thickness: 2px;
+  // }
 
-  &:focus-visible {
-    outline: 2px solid #1e2f30;
-    outline-offset: 4px;
-  }
+  // &:focus-visible {
+  //   outline: 2px solid #1e2f30;
+  //   outline-offset: 4px;
+  // }
 }
 
 .keep-together {
