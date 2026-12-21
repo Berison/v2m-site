@@ -30,6 +30,7 @@ export default defineConfig({
         userGuide: resolve(__dirname, 'user-guide.html'),
         theV2MAutomotiveAudio: resolve(__dirname, 'the-V2M-automotive-audio.html'),
         evolutionOfAcousticSensingPlatform: resolve(__dirname, 'evolution-of-acoustic-sensing-platform.html'),
+        theExperiment: resolve(__dirname, 'the-experiment.html'),
       },
     },
   },

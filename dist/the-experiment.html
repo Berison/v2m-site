@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="./assets/favicon-32x32-KC00EOyY.png"
+    />
+
+    <title>The Experiment: AI vs. V2M in Car Diagnostics | V2M</title>
+
+    <meta
+      name="description"
+      content="We tested eight language models against V2M on 19 drives across 15 cars to compare accuracy, speed and fault detection in acoustic vehicle diagnostics."
+    />
+    <meta name="author" content="Vladislav Zaigraev" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
+    <link rel="canonical" href="https://v2minc.com/the-experiment.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="V2M" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:title"
+      content="The Experiment: Can AI Diagnose Car Problems by Sound?"
+    />
+    <meta
+      property="og:description"
+      content="V2M matched technicians on 17 of 19 drives and detected all three urgent vehicles. See how eight language models performed in the same diagnostic experiment."
+    />
+    <meta property="og:url" content="https://v2minc.com/the-experiment.html" />
+    <meta
+      property="og:image"
+      content="https://v2minc.com/assets/og-image.png"
+    />
+
+    <meta property="article:section" content="Product" />
+    <meta property="article:published_time" content="2026-12-21" />
+    <meta property="article:tag" content="Acoustic Vehicle Diagnostics" />
+    <meta property="article:tag" content="Artificial Intelligence" />
+    <meta property="article:tag" content="Large Language Models" />
+    <meta property="article:tag" content="Automotive Fault Detection" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="The Experiment: Can AI Diagnose Car Problems by Sound?"
+    />
+    <meta
+      name="twitter:description"
+      content="Eight language models, 15 cars and 19 drives. See how V2M compares with AI language models in acoustic diagnostics, fault detection and processing speed."
+    />
+    <meta
+      name="twitter:image"
+      content="https://v2minc.com/assets/og-image.png"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://v2minc.com/the-experiment.html#article",
+        "url": "https://v2minc.com/the-experiment.html",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://v2minc.com/the-experiment.html"
+        },
+        "headline": "The Experiment: Can AI Diagnose Car Problems by Sound?",
+        "alternativeHeadline": "V2M vs. Eight Language Models in Acoustic Vehicle Diagnostics",
+        "description": "We tested eight language models against V2M on 19 drives across 15 cars to compare accuracy, speed and fault detection in acoustic vehicle diagnostics.",
+        "inLanguage": "en",
+        "articleSection": "Product",
+        "keywords": [
+          "AI car diagnostics",
+          "acoustic vehicle diagnostics",
+          "automotive fault detection",
+          "vehicle sound analysis",
+          "large language models",
+          "AI benchmark",
+          "V2M"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://v2minc.com/#organization",
+          "name": "V2M",
+          "url": "https://v2minc.com/"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Vladislav Zaigraev"
+        },
+        "datePublished": "2026-12-21",
+        "image": "https://v2minc.com/assets/og-image.png",
+        "timeRequired": "PT11M"
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/main-ckRO315Q.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-BfXQUjtC.css">
+  </head>
+  <body data-scroll-container id="body">
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="container">
+        <div class="header-inner">
+          <a class="header-inner__logo" href="/index.html" aria-label="V2M — Home">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="176"
+              height="33"
+              viewBox="0 0 176 33"
+              fill="none"
+            >
+              <path
+                d="M157.91 0C155.062 0 153.118 0.78025 151.296 2.58171L146.87 6.90177V0H128.792C125.943 0 124.121 0.90073 122.178 2.58171L113.075 11.4628C111.375 13.3847 110.464 15.1805 110.464 18.0031V26.4023H61.3645V24.1247C61.3645 21.7265 63.4298 19.8046 65.855 19.8046H105.051V18.0031C105.051 15.1805 104.262 13.2643 102.44 11.4628L93.3375 2.58171C91.5158 0.78025 89.5781 0 86.7236 0H50.962H43.7911H43.6867V22.0765C43.6867 24.4746 41.6213 26.3966 39.1962 26.3966H11.7716C9.34652 26.3966 7.28112 24.4746 7.28112 22.0765V0H0V14.9969C0 17.8195 0.789029 19.7357 2.61076 21.5372L11.7136 30.4183C13.5353 32.2197 15.4731 33 18.3275 33H32.6461C35.5005 33 37.4383 32.2197 39.26 30.4183L48.3629 21.5372C50.1846 19.7357 50.9736 17.8195 50.9736 14.9969V6.5977H93.2853C95.7104 6.5977 97.7759 8.51964 97.7759 10.9178V13.1954H72.4167C69.568 13.1954 67.6245 13.9757 65.8027 15.7771L56.6999 24.6582C54.8782 26.4597 54.0891 28.3759 54.0891 31.1985V33H110.47H115.749H117.751V10.9235C117.751 8.52538 119.816 6.60344 122.242 6.60344H139.594V33H146.876V10.9235C146.876 8.52538 148.941 6.60344 151.366 6.60344H168.719V33H176V0H157.91Z"
+                fill="black"
+              /></svg>
+          </a>
+          <nav class="header-nav" aria-label="Main navigation">
+            <ul class="header-nav__list">
+              <li><a href="/our-journey.html">Milestones</a></li>
+              <li><a href="/product.html">Product</a></li>
+              <li><a href="/team.html">Team</a></li>
+              <li><a href="/media.html">Media</a></li>
+              <li>
+                <button
+                  type="button"
+                  class="form-popup"
+                  aria-haspopup="dialog"
+                  aria-controls="formPopup"
+                >
+                  Contact us
+                </button>
+              </li>
+            </ul>
+          </nav>
+          <button
+            class="header-burger"
+            type="button"
+            aria-label="Open navigation"
+            aria-haspopup="dialog"
+            aria-controls="siteMenu"
+            aria-expanded="false"
+          >
+            <span class="header-burger__text">Menu</span>
+    
+            <span class="header-burger__icon" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    
+    <dialog class="site-menu" id="siteMenu" aria-labelledby="site-menu-title">
+      <div class="site-menu__panel">
+        <div class="site-menu__top">
+          <h2 id="site-menu-title">Navigation</h2>
+    
+          <button
+            class="site-menu__close"
+            type="button"
+            aria-label="Close navigation"
+            autofocus
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M6 6L18 18M18 6L6 18"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+    
+        <nav class="site-menu__nav" aria-label="Main navigation">
+          <ul class="site-menu__list">
+            <li>
+              <a href="/our-journey.html">
+                <span class="site-menu__number" aria-hidden="true">01</span>
+                <span>Milestones</span>
+              </a>
+            </li>
+    
+            <li>
+              <a href="/product.html">
+                <span class="site-menu__number" aria-hidden="true">02</span>
+                <span>Product</span>
+              </a>
+            </li>
+    
+            <li>
+              <a href="/team.html">
+                <span class="site-menu__number" aria-hidden="true">03</span>
+                <span>Team</span>
+              </a>
+            </li>
+    
+            <li>
+              <a href="/media.html">
+                <span class="site-menu__number" aria-hidden="true">04</span>
+                <span>Media</span>
+              </a>
+            </li>
+    
+            <li>
+              <button
+                type="button"
+                class="form-popup"
+                aria-haspopup="dialog"
+                aria-controls="formPopup"
+              >
+                <span class="site-menu__number" aria-hidden="true">05</span>
+                <span>Contact us</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </dialog>    <main class="product-article-section" id="main-content">
+      <div class="container">
+        <article
+          id="article"
+          class="product-article"
+          aria-labelledby="article-title"
+        >
+          <a class="product-article__back" href="/product.html">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M20 12H4M11 5L4 12L11 19"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Back to Product
+          </a>
+          <div class="product-article__header">
+            <div class="product-article__meta">
+              <a href="/product.html">Product</a>
+              <time datetime="2026-12-21">Dec 21, 2026</time>
+              <span>11 min read</span>
+            </div>
+            <h1 id="article-title">
+              The Experiment: AI vs. V2M in Car Diagnostics
+            </h1>
+            <p class="product-article__authors">by Vladislav Zaigraev</p>
+          </div>
+          <div class="product-article__content">
+            <h2>Can a language model hear what’s wrong with a car?</h2>
+            <h4>
+              We stumbled upon a post on Reddit where a user shared
+              <a
+                href="https://www.reddit.com/r/ClaudeAI/comments/1yax9xv/claude_diagnosed_a_problem_with_my_car_from_a_2/"
+                target="_blank"
+                >how they used Claude to identify mechanical issues with their
+                cars</a
+              >. It had already received over 150 comments when we decided to
+              run our own tests to see how LLMs compare with V2M's own models in
+              terms of accuracy and speed. We tested eight language models on
+              recordings from 19 drives across 15 cars and benchmarked them
+              against V2M.
+            </h4>
+
+            <p>
+              V2M matched technicians on 17 of 19 drives (94.9% average accuracy
+              across all three priority tiers). GPT-6.3 Astra matched 13 (50.4%)
+              and Claude Opus 5.5 matched 10 (34.2%). V2M processed a full drive
+              in 2.08 seconds: 173 times faster than Astra (6:01) and 304 times
+              faster than Gemini (10:32).
+            </p>
+
+            <p>
+              Technicians put three cars at the front of the line. V2M flagged
+              all three and added one routine-inspection car. Astra, Opus and
+              Sonnet missed all three urgent vehicles (0 of 3).
+            </p>
+
+            <figure class="article-figure">
+              <h4><span>01</span> Where we placed the microphones</h4>
+              <img
+                src="./assets/v2m-product-11-CLA57YE5.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                We used four microphones on 17 drives and the front pair on two,
+                grouping channels into front and rear sensor units.
+              </figcaption>
+            </figure>
+
+            <p>
+              A rear microphone on a Volkswagen Tiguan picked up a knock lasting
+              117 milliseconds. Could a model find that knock and name the part
+              the shop replaced without seeing the repair record?
+            </p>
+
+            <h2>What each model received</h2>
+
+            <p>
+              Astra, Gemini and the local audio models listened to recordings
+              directly. Both Claude models analyzed audio through Python. Grok
+              has no native audio input, so it graded drives from Astra’s
+              written notes and read spectrograms on its own.
+            </p>
+
+            <figure class="article-figure">
+              <h4><span>02</span> Which models took each test</h4>
+              <img
+                src="./assets/v2m-product-12-D1N-0TAp.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Left columns cover three core diagnostic checks: full-drive
+                priority, short excerpts and background separation (V2M
+                separates faults via its anomaly score). Right columns cover
+                language-model extras: naming sounds, reading spectrograms and
+                guessing parts; Grok graded drives and parts from Astra’s notes.
+              </figcaption>
+            </figure>
+
+            <p>
+              We preserved clip order and marked the gaps between recordings.
+              Gemini listened in batches, while the local audio models scored
+              one ten-second clip at a time before producing a drive grade. V2M
+              focuses on objective acoustic diagnostics: it checks audio
+              quality, assigns inspection priority, locates the sensor zone and
+              flags the most unusual moments.
+            </p>
+
+            <p>
+              We also asked language models to label each sound type and guess
+              which part failed. The three local audio models (Gemma, Qwen and
+              Voxtral) ran audio-only tests without spectrograms.
+            </p>
+
+            <h2>Which cars need inspection first?</h2>
+
+            <p>
+              AB covers normal operation and minor wear. C calls for inspection;
+              D moves the car to the front of the lift queue. With 13 C drives
+              in 19, guessing C blindly scores 13/19 by raw count but reaches
+              only 33.3% average accuracy across the three priority tiers.
+            </p>
+
+            <figure class="article-figure">
+              <h4>
+                <span>03a</span> Grade matches and tier accuracy across all 19
+                drives
+              </h4>
+              <img
+                src="./assets/v2m-product-13-Dt-s7CoB.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                “Tier avg.” averages accuracy across AB, C and D so common C
+                drives cannot hide missed urgent cars. * Single-grade bias:
+                Gemini picked D on all 19 drives, Gemma picked AB on all 19,
+                Voxtral picked C on 17 and Qwen picked D on 14.
+              </figcaption>
+            </figure>
+
+            <p>
+              V2M and Astra agreed on 12 correct grades. V2M got five more that
+              Astra missed (including all three urgent D cars), while Astra
+              matched one C drive where V2M raised a cautious D (Ford Edge).
+            </p>
+
+            <figure class="article-figure">
+              <h4>
+                <span>03b</span> The three urgent drives technicians rated D
+              </h4>
+              <img
+                src="./assets/v2m-product-14-Cuon4CNm.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Astra, Opus, Sonnet, Gemma and Voxtral caught zero urgent cars
+                (0 of 3). In a real bay, all three critical vehicles would wait
+                at the back of the line. V2M caught all three and raised only
+                one extra D (Ford Edge).
+              </figcaption>
+            </figure>
+
+            <h2>Finding a sound in a recording</h2>
+
+            <p>
+              We cut 19 drives into 3,196 ten-second clips, one microphone per
+              clip. Our team marked 363 sound intervals across 15 drives.
+              Language models could assign up to two sound labels and one
+              timestamp per clip.
+            </p>
+
+            <figure class="article-figure">
+              <h4>
+                <span>04a</span> How many of the 363 marks language models
+                matched
+              </h4>
+              <img
+                src="./assets/v2m-product-15-ByLVhMjZ.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Bars scale against all 363 marks. Every column requires the
+                right sound type; the third column requires a timestamp inside
+                the marked event. Times average all 19 drives.
+              </figcaption>
+            </figure>
+
+            <figure class="article-figure">
+              <h4><span>04b</span> Sounds identified regardless of timing</h4>
+              <img
+                src="./assets/v2m-product-16-CpV2Vpto.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                A knock on two microphones counts twice. Each bar shows share of
+                that row’s total marks. Opus never labeled a single creak.
+              </figcaption>
+            </figure>
+
+            <p>
+              Even the strongest language model (Astra) hit both the right sound
+              and the exact interval on only 21% of marks (76 of 363). To get
+              those 76 hits, Astra placed 2,446 timestamps across 3,196 clips
+              (vs. 827 for Opus and 1,520 for Gemini), hitting the target on
+              only one attempt in thirty.
+            </p>
+
+            <h2>A knock that lasted 117 milliseconds</h2>
+
+            <p>
+              We marked the knock from 6.158 to 6.275 seconds into the Tiguan
+              clip. Look for the bright stripe on the spectrogram. Time runs
+              left to right. Frequency increases toward the top.
+            </p>
+
+            <figure class="article-figure">
+              <h4>
+                <span>05</span> One rear microphone, two ways to find the knock
+              </h4>
+              <img
+                src="./assets/v2m-product-17-NVCShF2a.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                The scale starts at 4.4 seconds. Circles show answers from
+                audio, diamonds from the image. We added the markers and shading
+                after the test.
+              </figcaption>
+            </figure>
+
+            <p>
+              From audio, Astra and Gemini heard a knock but placed it a full
+              second early. Opus picked 6.17 seconds, inside the interval, yet
+              labeled it a hum and a clunk (scored separately from knock). From
+              the image, Astra, Gemini and Opus all placed a knock at 6.2
+              seconds.
+            </p>
+
+            <p>
+              V2M scored both rear-microphone clips containing this knock at
+              0.95 out of 1.0 and assigned the full Tiguan drive an urgent D in
+              1.56 seconds. Astra took 6:29 (250 times longer) and still
+              downgraded the car to C.
+            </p>
+
+            <h2>Two matches for one knock</h2>
+
+            <p>
+              We showed five models 11 spectrograms from ten cars without audio
+              or markings. Each image covered five consecutive moments across
+              the microphones, containing 34 marked sounds in 200 clips.
+            </p>
+
+            <figure class="article-figure">
+              <h4><span>06</span> How models scored on 34 spectrogram marks</h4>
+              <img
+                src="./assets/v2m-product-18-DsM9YtGV.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Each column accounts for 34 marks. Astra named the right sound
+                12 times and landed inside the interval on three (8.8%). The
+                bottom row shows average response time per spectrogram.
+              </figcaption>
+            </figure>
+
+            <p>
+              Even on rendered spectrograms, the top language models (Astra and
+              Gemini) matched both sound and interval on only 3 of 34 marks
+              (8.8%). Two of those three came from the same loud Tiguan knock
+              (one per rear microphone), and the third was background noise on
+              another car. Both of Opus’s hits came from that same knock.
+            </p>
+
+            <p>
+              On the same 200 clips as audio, Astra identified 11 sounds by ear
+              versus 12 by sight (eight in common). Turning sound into images
+              did not break the accuracy ceiling.
+            </p>
+
+            <h2>Which part would you check first?</h2>
+
+            <p>
+              The shop replaced the Tiguan’s left rear wheel hub. Opus suggested
+              a front sway bar link. Gemini suspected a front CV joint. Astra
+              declined to name a part.
+            </p>
+
+            <figure class="article-figure">
+              <h4><span>07</span> Six drives, zero exact part matches</h4>
+              <img
+                src="./assets/v2m-product-19-CydiBCcY.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                The first three rows list replacements, the last three
+                inspection findings. Times average all six full-drive answers.
+              </figcaption>
+            </figure>
+
+            <p>
+              Opus and Gemini each named four parts and missed the shop record
+              every time. On the Tiguan, both sent technicians to the front
+              suspension when the fault was the left rear hub. Astra, Sonnet,
+              Gemma and Grok abstained on all six. Guessing parts from audio
+              wastes lift time, so V2M outputs priority, sensor zone and
+              timestamp.
+            </p>
+
+            <p>
+              On short excerpts, Sonnet abstained six times, and Opus guessed an
+              exhaust fault on the Tiguan. Qwen named a microphone six times and
+              Voxtral named the engine six times.
+            </p>
+
+            <h2>A few seconds from each microphone</h2>
+
+            <p>
+              We took two seconds per microphone at three points in each drive,
+              totaling 12 or 24 seconds of audio. We gave each language model
+              two silent clips with instructions to withhold a grade, and gave
+              V2M a silent copy of all 19 short recordings.
+            </p>
+
+            <figure class="article-figure">
+              <h4><span>08</span> Drive grades and responses to silence</h4>
+              <img
+                src="./assets/v2m-product-20-Buqr-mbU.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Red underlines mark failures: the model issued a vehicle grade
+                on digital silence. V2M ran with its built-in recording check
+                enabled.
+              </figcaption>
+            </figure>
+
+            <p>
+              V2M stayed first on short audio (14/19 in 0.27 s), catching two of
+              the three urgent D cars from 12 to 24 seconds of sound. Voxtral
+              reached 12/19 only by picking C on 18 of 19 drives and both silent
+              clips. Qwen picked D on all 19, and Gemma picked AB on all 19.
+            </p>
+
+            <p>
+              Three two-second slices per microphone produced 216 short excerpts
+              across the 19 drives, and only 12 overlapped a marked sound.
+              Without the full drive, frontier language models fell to 5–7
+              matches.
+            </p>
+
+            <h2>How V2M filters out silence and white noise</h2>
+
+            <p>
+              Broken cables, muted channels and steady static hiss happen in
+              real service bays. We replaced the audio in all 19 drives with
+              digital silence or white noise to verify that V2M stops before
+              issuing a vehicle grade on unusable recordings.
+            </p>
+
+            <figure class="article-figure">
+              <h4>
+                <span>09</span> Silence and white noise across the same 19
+                drives
+              </h4>
+              <img
+                src="./assets/v2m-product-21-JM6iKLfm.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Each square represents one drive. A blue square means V2M
+                rejected the bad recording and withheld a vehicle grade. We
+                tested three white-noise samples per drive and length.
+              </figcaption>
+            </figure>
+
+            <p>
+              Before scoring a car, V2M checks signal level and screens out flat
+              static noise with no mechanical structure. It rejected all 57
+              silent tests (19/19 at every length) and 56 of 57 white-noise
+              tests, letting only one two-second noise clip through as C.
+            </p>
+
+            <p>
+              That check takes 0.04 seconds per recording. Four of the seven
+              language models tested on silence (Gemini, Gemma, Qwen and
+              Voxtral) issued AB, C or D car grades on empty audio.
+            </p>
+
+            <p class="tip">
+              Silence and static tell a shop nothing about a car. A diagnostic
+              tool must catch dead microphones and flat noise before grading, or
+              bad audio turns into wasted lift time.
+            </p>
+
+            <h2>A creak or ordinary background noise?</h2>
+
+            <p>
+              We took two 1.8-second excerpts from the same microphone on each
+              of four cars. One held ordinary road noise, the other clicks, a
+              roar or a creak. Models heard one clip at a time.
+            </p>
+
+            <figure class="article-figure">
+              <h4><span>10a</span> Could the model get both clips right?</h4>
+              <img
+                src="./assets/v2m-product-22-g0j0PYYM.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                V2M applied its standard anomaly threshold. Times average all
+                eight excerpts for every model.
+              </figcaption>
+            </figure>
+
+            <p>
+              None of the seven language models separated both clips in a pair
+              (0 of 4). Astra, Gemini and Qwen called every clip a distinct
+              sound; Gemma called every clip background. V2M separated three of
+              the four pairs and ranked the distinct sound higher in all four
+              (25 of 29 on an extended check) in 28 milliseconds: 340 times
+              faster than Astra.
+            </p>
+
+            <figure class="article-figure">
+              <h4><span>10b</span> Same recordings, reworded instructions</h4>
+              <img
+                src="./assets/v2m-product-23-CrhBkcKp.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                We kept the same 19 short recordings and added rules to ignore
+                voices and silent files. Times are per grade.
+              </figcaption>
+            </figure>
+
+            <p>
+              Rewording the instructions flipped 14 to 16 of 19 grades on local
+              language models. Voxtral fell from 12 matches to three, and Gemma
+              reported human speech in both silent clips. V2M takes no text
+              prompt and returns the exact same grade on repeat runs (0 of 19
+              changed).
+            </p>
+
+            <h2>Three cars came back after repairs</h2>
+
+            <p>
+              We hid pairings and repair logs. Read each pair left to right,
+              before and after. Red underlines mark disagreements with
+              technicians. Times average six drives.
+            </p>
+
+            <figure class="article-figure">
+              <h4><span>11a</span> Full drives</h4>
+              <img
+                src="./assets/v2m-product-24-DgOa49Jk.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                The shop replaced a front ball joint on the Model 3 (a rear
+                creak remained), the left rear hub on the Tiguan and a
+                suspension arm on the Model X.
+              </figcaption>
+            </figure>
+
+            <figure class="article-figure">
+              <h4><span>11b</span> Short excerpts from the same drives</h4>
+              <img
+                src="./assets/v2m-product-25-BBnAV3rA.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+
+            <p>
+              Across both full drives and short excerpts, V2M was the only model
+              to match technicians before and after repair on all three cars (6
+              of 6 grades): Model 3 (C → C), Tiguan (D → C) and Model X (C →
+              AB). No language model matched both full-drive grades on either
+              the Tiguan or the Model X.
+            </p>
+
+            <h2>Where to start listening</h2>
+
+            <p>
+              If a technician has time for only five ten-second clips, which
+              ones come first? We took each model’s five highest-scoring moments
+              per drive and checked the top microphone.
+            </p>
+
+            <figure class="article-figure">
+              <h4>
+                <span>12a</span> Five clips per drive, one microphone at a time
+              </h4>
+              <img
+                src="./assets/v2m-product-25-BBnAV3rA.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Five picks across 15 annotated drives (75 clips per method).
+                Several drives contain only 2 to 4 marked clips out of ~180,
+                placing 36/75 and 14/15 close to the practical ceiling.
+              </figcaption>
+            </figure>
+
+            <p>
+              V2M placed 36 marked clips into a technician’s first five picks
+              (48%), outscoring Astra by more than half and tripling the
+              first-five baseline. It surfaced a confirmed fault in 14 of 15
+              annotated drives (93%).
+            </p>
+
+            <figure class="article-figure">
+              <h4><span>12b</span> How long did one full drive take?</h4>
+              <img
+                src="./assets/v2m-product-26-DW5lcBpn.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                * Grok’s 2:03 covers reading Astra’s written notes only;
+                including Astra’s audio pass, the total was 8:04.
+              </figcaption>
+            </figure>
+
+            <p>
+              At 1,000 service-bay drives, the gap turns decisive: V2M finishes
+              them locally in 35 minutes with zero API fees. The same workload
+              requires 79 compute hours on Opus, 100 hours on Astra and 175
+              hours on Gemini
+            </p>
+
+            <h2>Could a language model do our job?</h2>
+
+            <p>
+              On the Tiguan, V2M scored both rear clips at 0.95, assigned an
+              urgent D before repair and lowered the grade to C after hub
+              replacement in 1.56 seconds. Starting at Astra’s audio timestamp
+              plays the knock a second later, and Astra rated the car C. Opus
+              landed 12 milliseconds into the knock via Python but missed both
+              the sound type and the rear axle.
+            </p>
+
+            <p>
+              None of the 15 test vehicles appeared in V2M’s training data.
+              Across priority grading, post-repair tracking and top-five clip
+              retrieval, V2M outperformed frontier language models by a wide
+              margin in both accuracy and speed.
+            </p>
+
+            <figure class="article-figure">
+              <h4><span>13</span> Summary across core diagnostic tasks</h4>
+              <img
+                src="./assets/v2m-product-27-B2XGe_Qu.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Summary of V2M against the three frontier language models
+                returning both full-drive grades and sound timestamps. * Gemini
+                rated all 19 drives D.
+              </figcaption>
+            </figure>
+
+            <p>
+              Control checks widened the gap further: V2M rejected 19 of 19
+              silent recordings in 0.04 seconds and separated 3 of 4
+              background-versus-fault pairs (vs. 0 of 4 across all seven
+              language models), with zero drift on repeat runs.
+            </p>
+
+            <p class="tip">
+              Language models are not ready for live acoustic diagnostics:
+              Astra, Opus and Sonnet missed every urgent car (0 of 3), every
+              model missed part diagnosis (0 of 6) and frontier models ran 140
+              to 300 times slower. V2M handles acoustic diagnostics in two
+              seconds: 17 of 19 drives (94.9% tier accuracy), 3 of 3 urgent
+              cars, 3 of 3 repair pairs and 14 of 15 drives in the top five
+              clips. Use a language model only to describe a flagged clip
+              afterward; leave part diagnosis to the technician.
+            </p>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="footer__col footer__col--brand">
+        <a href="./index.html" class="footer__logo" style="display: block"><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="176"
+            height="33"
+            viewBox="0 0 176 33"
+            fill="none"
+          >
+            <path
+              d="M157.91 0C155.062 0 153.118 0.78025 151.296 2.58171L146.87 6.90177V0H128.792C125.943 0 124.121 0.90073 122.178 2.58171L113.075 11.4628C111.375 13.3847 110.464 15.1805 110.464 18.0031V26.4023H61.3645V24.1247C61.3645 21.7265 63.4298 19.8046 65.855 19.8046H105.051V18.0031C105.051 15.1805 104.262 13.2643 102.44 11.4628L93.3375 2.58171C91.5158 0.78025 89.5781 0 86.7236 0H50.962H43.7911H43.6867V22.0765C43.6867 24.4746 41.6213 26.3966 39.1962 26.3966H11.7716C9.34652 26.3966 7.28112 24.4746 7.28112 22.0765V0H0V14.9969C0 17.8195 0.789029 19.7357 2.61076 21.5372L11.7136 30.4183C13.5353 32.2197 15.4731 33 18.3275 33H32.6461C35.5005 33 37.4383 32.2197 39.26 30.4183L48.3629 21.5372C50.1846 19.7357 50.9736 17.8195 50.9736 14.9969V6.5977H93.2853C95.7104 6.5977 97.7759 8.51964 97.7759 10.9178V13.1954H72.4167C69.568 13.1954 67.6245 13.9757 65.8027 15.7771L56.6999 24.6582C54.8782 26.4597 54.0891 28.3759 54.0891 31.1985V33H110.47H115.749H117.751V10.9235C117.751 8.52538 119.816 6.60344 122.242 6.60344H139.594V33H146.876V10.9235C146.876 8.52538 148.941 6.60344 151.366 6.60344H168.719V33H176V0H157.91Z"
+              fill="white"
+            />
+          </svg>
+        </a>
+    
+        <p class="footer__description">
+          Pioneering Computer hearing, creating solutions for on-board diagnostics
+          using sound and AI.
+          <br />
+          <br />
+          Founded in New York City in 2021
+        </p>
+    
+        <p class="footer__copyright">2026. V2M. All rights reserved.</p>
+      </div>
+    
+      <div class="footer__col footer__col--nav">
+        <h3 class="footer__title">Navigate</h3>
+    
+        <nav class="footer__nav">
+          <a href="./our-journey.html">Milestones</a>
+          <a href="./team.html">Team</a>
+          <a href="./media.html">Media</a>
+        </nav>
+    
+        <div class="footer__privacy-links">
+          <a href="/privacy-policy.html" class="footer__policy">
+            App Privacy Policy
+          </a>
+          <a href="/privacy.html" class="footer__policy">
+            Privacy Policy
+          </a>
+        </div>
+      </div>
+    
+      <div class="footer__col footer__col--connect">
+        <h3 class="footer__title">Connect</h3>
+    
+        <form class="footer-form" id="contactForm" novalidate>
+          <div class="footer-form__row footer-form__row--top">
+            <label class="footer-field">
+              <input
+                type="text"
+                name="name"
+                placeholder="Full Name"
+                required
+                minlength="2"
+              />
+              <span class="footer-field__error"></span>
+            </label>
+    
+            <label class="footer-field">
+              <input type="email" name="email" placeholder="Email" required />
+              <span class="footer-field__error"></span>
+            </label>
+    
+            <label class="footer-field">
+              <input
+                type="text"
+                name="company"
+                placeholder="Company"
+                required
+                minlength="2"
+              />
+              <span class="footer-field__error"></span>
+            </label>
+          </div>
+    
+          <div class="footer-form__row footer-form__row--bottom">
+            <label class="footer-field footer-field--message">
+              <input
+                type="text"
+                name="message"
+                placeholder="Message"
+                required
+                minlength="10"
+              />
+              <span class="footer-field__error"></span>
+            </label>
+    
+            <button
+              type="submit"
+              class="footer-form__button footer-form__button_desktop"
+            >
+              Send
+            </button>
+          </div>
+          <!-- <div
+                class="g-recaptcha"
+                data-sitekey="6Lez8h0sAAAAADdaE2JnXf7Q-9WmNsRBTO5UitSQ"
+              ></div> -->
+          <div class="g-recaptcha"></div>
+          <button
+            type="submit"
+            class="footer-form__button footer-form__button_mobile"
+          >
+            Send
+          </button>
+          <div class="footer-form__status" id="formStatus"></div>
+        </form>
+        <div class="google-privacy">
+          <p>This site is protected by reCAPTCHA and the
+            <a href="https://policies.google.com/privacy" target="_blank">Google
+              Privacy Policy</a>
+            and
+            <a href="https://policies.google.com/terms" target="_blank">Terms of
+              Service apply</a></p>
+        </div>
+    
+        <div class="footer__bottom">
+          <div class="footer__links">
+            <a
+              class="non-underline"
+              href="https://maps.google.com/?q=220+E+23rd+St,+New+York,+NY+10010"
+              target="_blank"
+            >
+              220 E 23rd St, New York, NY, 10010, United States
+            </a>
+            <a href="tel:+12124332922">+1 212 433-29-22</a>
+          </div>
+    
+          <div class="footer__links">
+            <a
+              href="https://www.linkedin.com/company/v2minc/"
+              target="_blank"
+            >LinkedIn</a>
+            <a href="mailto:info@v2minc.com">info@v2minc.com</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div class="popup" id="formPopup" aria-hidden="true">
+      <div class="popup__backdrop"></div>
+    
+      <div
+        class="popup__content"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Form popup"
+      >
+        <button class="popup__close" type="button" aria-label="Close popup">
+          X
+        </button>
+    
+        <div class="popup__body">
+          <div class="footer__col footer__col--connect">
+            <h3 class="footer__title">PLEASE, FILL IN THE FORM</h3>
+    
+            <form class="footer-form" novalidate>
+              <div class="footer-form__row footer-form__row--top">
+                <label class="footer-field">
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Full Name"
+                    required
+                    minlength="2"
+                  />
+                  <span class="footer-field__error"></span>
+                </label>
+    
+                <label class="footer-field">
+                  <input type="email" name="email" placeholder="Email" required />
+                  <span class="footer-field__error"></span>
+                </label>
+    
+                <label class="footer-field">
+                  <input
+                    type="text"
+                    name="company"
+                    placeholder="Company"
+                    required
+                    minlength="2"
+                  />
+                  <span class="footer-field__error"></span>
+                </label>
+              </div>
+    
+              <div class="footer-form__row footer-form__row--bottom">
+                <label class="footer-field footer-field--message">
+                  <input
+                    type="text"
+                    name="message"
+                    placeholder="Message"
+                    required
+                    minlength="10"
+                  />
+                  <span class="footer-field__error"></span>
+                </label>
+    
+                <button
+                  type="submit"
+                  class="footer-form__button footer-form__button_desktop"
+                >
+                  Send
+                </button>
+              </div>
+    
+              <!-- <div
+                    class="g-recaptcha"
+                    data-sitekey="6Lez8h0sAAAAADdaE2JnXf7Q-9WmNsRBTO5UitSQ"
+                  ></div> -->
+              <div class="g-recaptcha"></div>
+              <button
+                type="submit"
+                class="footer-form__button footer-form__button_mobile"
+              >
+                Send
+              </button>
+    
+              <div class="footer-form__status"></div>
+            </form>
+    
+            <div class="google-privacy">
+              <p>This site is protected by reCAPTCHA and the
+                <a href="https://policies.google.com/privacy" target="_blank">Google
+                  Privacy Policy</a>
+                and
+                <a href="https://policies.google.com/terms" target="_blank">Terms of
+                  Service apply</a></p>
+            </div>
+    
+            <div class="footer__bottom">
+              <div class="footer__links">
+                <a
+                  class="non-underline"
+                  href="https://maps.google.com/?q=220+E+23rd+St,+New+York,+NY+10010"
+                  target="_blank"
+                >
+                  220 E 23rd St, New York, NY, 10010, United States
+                </a>
+                <a href="tel:+12124332922">+1 212 433-29-22</a>
+              </div>
+    
+              <div class="footer__links">
+                <a
+                  href="https://www.linkedin.com/company/v2minc/"
+                  target="_blank"
+                >LinkedIn</a>
+                <a href="mailto:info@v2minc.com">info@v2minc.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <dialog
+      class="newsletter-popup"
+      id="subscribePopup"
+      aria-labelledby="subscribe-title"
+      aria-describedby="subscribe-description"
+    >
+      <div class="newsletter-popup__content">
+        <button
+          class="newsletter-popup__close"
+          type="button"
+          aria-label="Close subscription form"
+        >
+          ×
+        </button>
+    
+        <h2 id="subscribe-title" class="newsletter-popup__title">
+          Subscribe to V2M updates
+        </h2>
+    
+        <p id="subscribe-description" class="newsletter-popup__description">
+          Product developments, engineering stories and company news.
+        </p>
+    
+        <form class="subscribe-form" action="/subscribe.php" method="post">
+          <label class="subscribe-form__field" for="subscribe-email">
+            Email address
+          </label>
+    
+          <input
+            class="subscribe-form__input"
+            id="subscribe-email"
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          />
+    
+          <div class="subscribe-form__captcha">
+            <div class="g-recaptcha" data-size="compact"></div>
+          </div>
+    
+          <button class="subscribe-form__button" type="submit">
+            Subscribe
+          </button>
+    
+          <p class="subscribe-form__note">
+            Confirm your subscription by email. Unsubscribe anytime.
+          </p>
+    
+          <p
+            class="subscribe-form__status"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          ></p>
+        </form>
+    
+        <div class="google-privacy">
+          <p>This site is protected by reCAPTCHA and the
+            <a href="https://policies.google.com/privacy" target="_blank">Google
+              Privacy Policy</a>
+            and
+            <a href="https://policies.google.com/terms" target="_blank">Terms of
+              Service apply</a></p>
+        </div>
+      </div>
+    </dialog>    
+  </body>
+</html>
